@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRYDE — Footwear & Essentials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1ec;
+    --bg-alt: #ebe6df;
+    --ink: #0a0a0a;
+    --ink-soft: #2a2a2a;
+    --muted: #6b665e;
+    --line: #d8d2c8;
+    --accent: #c2410c;
+    --white: #ffffff;
+    --display: 'Bodoni Moda', serif;
+    --body: 'Inter Tight', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-width: none;
+  }
+  body::-webkit-scrollbar { display: none; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* ============ ANNOUNCEMENT BAR ============ */
+  .announce {
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 10px 0;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .announce-track {
+    display: inline-flex;
+    gap: 60px;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  .announce-track span::before { content: '✦'; margin-right: 16px; opacity: 0.5; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ============ NAVBAR ============ */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .nav-links { display: flex; gap: 32px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+  .nav-links a { position: relative; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 0.5; }
+  .logo {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .logo sup { font-size: 9px; vertical-align: super; font-weight: 400; font-style: italic; letter-spacing: 0; }
+  .nav-right { display: flex; gap: 24px; justify-content: flex-end; align-items: center; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+  .nav-right button { display: flex; align-items: center; gap: 6px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+  .cart-count {
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    height: calc(100vh - 110px);
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-text {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-eyebrow::before { content: '— '; }
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(60px, 8vw, 140px);
+    line-height: 0.9;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-top: 40px;
+  }
+  .hero-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .hero-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .hero-desc { font-size: 15px; max-width: 320px; color: var(--ink-soft); line-height: 1.55; }
+  .hero-cta {
+    border: 1px solid var(--ink);
+    padding: 14px 28px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .hero-cta:hover { background: var(--ink); color: var(--bg); }
+  .hero-image {
+    background: linear-gradient(135deg, #2a2a28 0%, #4a443c 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.08) 0%, transparent 50%);
+  }
+  .hero-svg { width: 100%; height: 100%; }
+  .hero-tag {
+    position: absolute;
+    top: 60px;
+    right: 60px;
+    color: var(--bg);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .hero-coords {
+    position: absolute;
+    bottom: 60px;
+    left: 60px;
+    color: var(--bg);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    font-family: var(--body);
+    opacity: 0.6;
+    line-height: 1.8;
+  }
+
+  /* ============ MARQUEE STRIP ============ */
+  .strip {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 18px 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .strip-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 500;
+    font-style: italic;
+  }
+  .strip-track span { display: flex; align-items: center; gap: 60px; }
+  .strip-track span::after { content: '◆'; font-size: 12px; opacity: 0.5; }
+
+  /* ============ SECTION HEADERS ============ */
+  .section-head {
+    padding: 80px 40px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-family: var(--display);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .section-meta { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+  /* ============ PRODUCT GRID ============ */
+  .filters {
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .filter-group { display: flex; gap: 24px; }
+  .filter-group button { padding: 6px 0; position: relative; opacity: 0.5; transition: opacity 0.2s; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .filter-group button.active { opacity: 1; font-weight: 600; }
+  .filter-group button.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: background 0.3s;
+    position: relative;
+    cursor: pointer;
+  }
+  .card:nth-child(3n) { border-right: none; }
+  .card:hover { background: var(--bg-alt); }
+  .card-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 4px 10px;
+    z-index: 2;
+  }
+  .card-badge.new { background: var(--accent); }
+  .card-image {
+    aspect-ratio: 1;
+    background: var(--bg-alt);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .card:hover .card-image { background: var(--white); }
+  .card-image svg { width: 100%; height: 100%; padding: 30px; }
+  .card-quick {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 12px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.25s;
+  }
+  .card:hover .card-quick { opacity: 1; transform: translateY(0); }
+  .card-info { display: flex; flex-direction: column; gap: 4px; }
+  .card-cat { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .card-name { font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -0.005em; }
+  .card-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .card-price { font-size: 15px; font-weight: 500; }
+  .card-price s { color: var(--muted); margin-right: 8px; font-weight: 400; }
+  .card-colors { display: flex; gap: 6px; }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); }
+
+  /* ============ EDITORIAL SPLIT ============ */
+  .editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .ed-img {
+    background: linear-gradient(160deg, #d4cec2 0%, #b8b0a0 100%);
+    aspect-ratio: 4/5;
+    position: relative;
+    overflow: hidden;
+  }
+  .ed-text {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+  .ed-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+  .ed-title {
+    font-family: var(--display);
+    font-size: clamp(40px, 4.5vw, 64px);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .ed-title em { font-style: italic; }
+  .ed-body { font-size: 16px; line-height: 1.65; color: var(--ink-soft); max-width: 480px; }
+  .ed-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 4px;
+    align-self: flex-start;
+  }
+
+  /* ============ JOURNAL ============ */
+  .journal { padding: 0 40px 80px; }
+  .journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-top: 40px;
+  }
+  .journal-card { display: flex; flex-direction: column; gap: 16px; cursor: pointer; }
+  .journal-img {
+    aspect-ratio: 5/4;
+    background: var(--bg-alt);
+    overflow: hidden;
+    transition: opacity 0.3s;
+  }
+  .journal-card:hover .journal-img { opacity: 0.85; }
+  .journal-meta { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .journal-title { font-family: var(--display); font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; }
+  .journal-excerpt { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+
+  /* ============ NEWSLETTER ============ */
+  .newsletter {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 100px 40px;
+    text-align: center;
+  }
+  .newsletter-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.6; margin-bottom: 24px; }
+  .newsletter-title {
+    font-family: var(--display);
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .newsletter-title em { font-style: italic; }
+  .newsletter-desc { font-size: 15px; opacity: 0.7; max-width: 480px; margin: 0 auto 40px; line-height: 1.6; }
+  .newsletter-form {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 4px;
+  }
+  .newsletter-form input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--bg);
+    padding: 12px 0;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+  .newsletter-form button {
+    color: var(--bg);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--bg-alt);
+    padding: 80px 40px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-logo {
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+  }
+  .footer-tag { font-size: 13px; color: var(--muted); margin-top: 12px; max-width: 280px; }
+  .footer-col h4 { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px; font-weight: 600; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { font-size: 14px; color: var(--ink-soft); transition: opacity 0.2s; }
+  .footer-col a:hover { opacity: 0.5; }
+  .footer-bottom {
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .footer-bottom div { display: flex; gap: 24px; }
+
+  /* ============ CART DRAWER ============ */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(10,10,10,0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 200;
+  }
+  .overlay.active { opacity: 1; pointer-events: auto; }
+  .cart {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 440px;
+    max-width: 100vw;
+    background: var(--bg);
+    z-index: 300;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  .cart.active { transform: translateX(0); }
+  .cart-head {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cart-head h3 {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .cart-close { font-size: 22px; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 0 28px; }
+  .cart-empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+  .cart-empty p { font-size: 14px; margin-top: 12px; }
+  .cart-empty h4 {
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .cart-item-img {
+    aspect-ratio: 1;
+    background: var(--bg-alt);
+    padding: 8px;
+  }
+  .cart-item-info h5 { font-family: var(--display); font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .cart-item-info .meta { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+  .cart-item-qty {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .cart-item-qty button {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cart-item-qty span { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .cart-item-right { text-align: right; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .cart-item-price { font-size: 14px; font-weight: 500; }
+  .cart-item-remove { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+  .cart-item-remove:hover { color: var(--accent); }
+  .cart-foot {
+    padding: 24px 28px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-alt);
+  }
+  .cart-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .cart-row.total {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 500;
+    padding-top: 16px;
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .cart-note { font-size: 11px; color: var(--muted); margin: 16px 0; text-align: center; letter-spacing: 0.08em; }
+  .checkout-btn {
+    width: 100%;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 18px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .checkout-btn:hover { background: var(--accent); }
+  .checkout-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* ============ CHECKOUT MODAL ============ */
+  .checkout {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    z-index: 400;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+  }
+  .checkout.active { transform: translateY(0); }
+  .checkout-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+    min-height: 100vh;
+  }
+  .checkout-head {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .checkout-head .logo { text-align: left; }
+  .checkout-back { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .checkout-form h2 {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 500;
+    margin: 40px 0 24px;
+  }
+  .checkout-form h2:first-child { margin-top: 32px; }
+  .checkout-step { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .field label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .field input, .field select {
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    padding: 10px 0;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field select:focus { border-bottom-color: var(--ink); }
+  .pay-methods { display: flex; gap: 12px; margin-bottom: 24px; }
+  .pay-method {
+    flex: 1;
+    border: 1px solid var(--line);
+    padding: 14px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pay-method.active { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  .place-order {
+    width: 100%;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 20px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 32px;
+    transition: background 0.2s;
+  }
+  .place-order:hover { background: var(--accent); }
+  .checkout-summary {
+    background: var(--bg-alt);
+    padding: 40px;
+    align-self: start;
+    position: sticky;
+    top: 40px;
+  }
+  .checkout-summary h3 {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sum-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 12px;
+    padding: 12px 0;
+    align-items: center;
+  }
+  .sum-item-img { aspect-ratio: 1; background: var(--bg); padding: 6px; }
+  .sum-item-info { font-size: 13px; }
+  .sum-item-name { font-family: var(--display); font-size: 15px; }
+  .sum-item-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .sum-totals { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .sum-totals .cart-row { font-size: 13px; margin-bottom: 6px; }
+  .sum-totals .cart-row.total { font-size: 20px; }
+
+  /* ============ SUCCESS ============ */
+  .success {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+  }
+  .success.active { display: flex; }
+  .success-inner { max-width: 520px; }
+  .success-mark {
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    margin: 0 auto 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 36px;
+    font-style: italic;
+  }
+  .success h1 {
+    font-family: var(--display);
+    font-size: 56px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .success h1 em { font-style: italic; color: var(--accent); }
+  .success p { font-size: 16px; color: var(--ink-soft); margin-bottom: 32px; line-height: 1.6; }
+  .success .order-no { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 40px; }
+  .success-btn {
+    border: 1px solid var(--ink);
+    padding: 14px 32px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .success-btn:hover { background: var(--ink); color: var(--bg); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .nav { padding: 14px 20px; grid-template-columns: auto 1fr auto; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1.1fr 0.9fr; height: auto; min-height: 0; }
+    .hero-image { aspect-ratio: auto; min-height: 0; }
+    .hero-text { padding: 28px 20px; gap: 32px; }
+    .hero-title { font-size: clamp(40px, 11vw, 72px); margin-top: 20px; }
+    .hero-eyebrow { font-size: 9px; letter-spacing: 0.22em; }
+    .hero-desc { font-size: 13px; max-width: none; }
+    .hero-meta { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .hero-cta { padding: 12px 20px; font-size: 11px; }
+    .hero-tag { top: 24px; right: 14px; font-size: 8px; letter-spacing: 0.2em; }
+    .hero-coords { bottom: 20px; left: 14px; font-size: 8px; letter-spacing: 0.15em; }
+    .section-head { padding: 60px 24px 32px; grid-template-columns: 1fr; gap: 16px; }
+    .filters { padding: 20px 24px; flex-direction: column; gap: 16px; align-items: flex-start; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .card { padding: 24px 20px; border-right: 1px solid var(--line); }
+    .card:nth-child(3n) { border-right: 1px solid var(--line); }
+    .card:nth-child(2n) { border-right: none; }
+    .editorial { grid-template-columns: 1fr; }
+    .ed-text { padding: 48px 24px; }
+    .journal { padding: 0 24px 60px; }
+    .journal-grid { grid-template-columns: 1fr; gap: 40px; }
+    .newsletter { padding: 60px 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; }
+    .cart { width: 100%; }
+    .checkout-inner { grid-template-columns: 1fr; gap: 40px; padding: 24px; }
+    .checkout-summary { position: static; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">
+  <div class="announce-track">
+    <span>Complimentary shipping over $150</span>
+    <span>New arrivals — Fall/Winter '26</span>
+    <span>Members get 10% off first order</span>
+    <span>Complimentary shipping over $150</span>
+    <span>New arrivals — Fall/Winter '26</span>
+    <span>Members get 10% off first order</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-links">
+    <a href="#shop">Shop</a>
+    <a href="#journal">Journal</a>
+  </div>
+  <div class="logo">STRYDE<sup>®</sup></div>
+  <div class="nav-right">
+    <button>Search</button>
+    <button>Account</button>
+    <button onclick="openCart()">Bag <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Fall / Winter 2026 — Volume 04</div>
+    <div>
+      <h1 class="hero-title">Built for<br>the <em>cold months.</em></h1>
+    </div>
+    <div class="hero-meta">
+      <p class="hero-desc">650gsm brushed-back fleece. Cut from a single panel, garment-dyed in small batches. The heaviest hood we make.</p>
+      <button class="hero-cta" onclick="document.getElementById('shop').scrollIntoView()">Explore the Collection →</button>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-tag">Edition N°04 / Composed in Lisbon</div>
+    <svg class="hero-svg" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="floor" cx="50%" cy="80%" r="70%">
+          <stop offset="0%" stop-color="#4a443c"/>
+          <stop offset="100%" stop-color="#15120f"/>
+        </radialGradient>
+        <linearGradient id="hood-main" x1="0%" y1="0%" x2="20%" y2="100%">
+          <stop offset="0%" stop-color="#3a342c"/>
+          <stop offset="40%" stop-color="#252018"/>
+          <stop offset="100%" stop-color="#0f0c08"/>
+        </linearGradient>
+        <linearGradient id="hood-fold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#4a443c"/>
+          <stop offset="100%" stop-color="#1a1612"/>
+        </linearGradient>
+        <linearGradient id="rib" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1a1612"/>
+          <stop offset="100%" stop-color="#0a0806"/>
+        </linearGradient>
+        <pattern id="fabric" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" fill="transparent"/>
+          <circle cx="1" cy="1" r="0.3" fill="#fff" opacity="0.04"/>
+          <circle cx="3" cy="3" r="0.3" fill="#000" opacity="0.06"/>
+        </pattern>
+      </defs>
+      <rect width="600" height="700" fill="url(#floor)"/>
+      <!-- Soft floor shadow -->
+      <ellipse cx="300" cy="640" rx="220" ry="14" fill="#000" opacity="0.5"/>
+
+      <!-- Hoodie group -->
+      <g transform="translate(110, 90)">
+        <!-- Back of hood (peeking behind) -->
+        <path d="M 130 60 Q 130 10 195 5 Q 260 10 260 60 L 265 130 L 125 130 Z" fill="#15120f"/>
+
+        <!-- Shoulders/yoke (top of body, behind hood) -->
+        <path d="M 50 145 L 100 105 Q 130 90 195 88 Q 260 90 290 105 L 340 145 L 340 175 L 50 175 Z" fill="url(#hood-main)"/>
+
+        <!-- Hood front (with the opening) -->
+        <path d="M 125 130 Q 125 50 195 45 Q 265 50 265 130 Q 265 155 245 160 Q 225 145 195 145 Q 165 145 145 160 Q 125 155 125 130 Z" fill="url(#hood-main)"/>
+        <!-- Hood interior shadow (the opening) -->
+        <path d="M 150 130 Q 155 90 195 88 Q 235 90 240 130 Q 235 148 195 148 Q 155 148 150 130 Z" fill="#050403"/>
+        <!-- Hood drawstring tunnel -->
+        <path d="M 150 152 Q 195 165 240 152" fill="none" stroke="#0a0806" stroke-width="2"/>
+        <!-- Drawstrings -->
+        <path d="M 178 156 Q 180 200 175 240" fill="none" stroke="#e8e3d8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 212 156 Q 215 210 220 250" fill="none" stroke="#e8e3d8" stroke-width="3" stroke-linecap="round"/>
+        <!-- Drawstring tips (aglets) -->
+        <rect x="172" y="240" width="6" height="14" rx="2" fill="#8a8275"/>
+        <rect x="217" y="250" width="6" height="14" rx="2" fill="#8a8275"/>
+
+        <!-- Main body of hoodie -->
+        <path d="M 50 170 L 340 170 L 360 480 L 30 480 Z" fill="url(#hood-main)"/>
+        <!-- Fabric texture overlay -->
+        <path d="M 50 170 L 340 170 L 360 480 L 30 480 Z" fill="url(#fabric)"/>
+
+        <!-- Left sleeve -->
+        <path d="M 50 170 L 20 200 Q -10 260 -5 380 L 15 470 L 80 475 L 70 380 Q 70 280 80 220 Z" fill="url(#hood-main)"/>
+        <path d="M 50 170 L 20 200 Q -10 260 -5 380 L 15 470 L 80 475 L 70 380 Q 70 280 80 220 Z" fill="url(#fabric)"/>
+
+        <!-- Right sleeve -->
+        <path d="M 340 170 L 370 200 Q 400 260 395 380 L 375 470 L 310 475 L 320 380 Q 320 280 310 220 Z" fill="url(#hood-main)"/>
+        <path d="M 340 170 L 370 200 Q 400 260 395 380 L 375 470 L 310 475 L 320 380 Q 320 280 310 220 Z" fill="url(#fabric)"/>
+
+        <!-- Sleeve fold shadows -->
+        <path d="M 50 175 Q 60 250 78 380" fill="none" stroke="#0a0806" stroke-width="1.5" opacity="0.6"/>
+        <path d="M 340 175 Q 330 250 312 380" fill="none" stroke="#0a0806" stroke-width="1.5" opacity="0.6"/>
+
+        <!-- Kangaroo pocket -->
+        <path d="M 90 320 Q 90 305 105 305 L 285 305 Q 300 305 300 320 L 305 410 Q 305 425 290 425 L 100 425 Q 85 425 90 410 Z" fill="none" stroke="#0a0806" stroke-width="1.2"/>
+        <!-- Pocket opening left -->
+        <path d="M 95 330 L 130 365 Q 135 372 130 378 L 105 405" fill="none" stroke="#0a0806" stroke-width="1.2"/>
+        <!-- Pocket opening right -->
+        <path d="M 295 330 L 260 365 Q 255 372 260 378 L 285 405" fill="none" stroke="#0a0806" stroke-width="1.2"/>
+        <!-- Pocket stitching -->
+        <path d="M 92 320 Q 92 308 105 308 L 285 308 Q 298 308 298 320" fill="none" stroke="#3a342c" stroke-width="0.5" stroke-dasharray="2,2"/>
+
+        <!-- Cuff (left) - ribbed -->
+        <path d="M 15 470 L 80 475 L 78 510 L 18 505 Z" fill="url(#rib)"/>
+        <path d="M 18 478 L 80 482 M 20 488 L 80 491 M 22 498 L 79 500" stroke="#3a342c" stroke-width="0.4" opacity="0.6"/>
+
+        <!-- Cuff (right) - ribbed -->
+        <path d="M 310 475 L 375 470 L 372 505 L 312 510 Z" fill="url(#rib)"/>
+        <path d="M 312 478 L 372 482 M 312 488 L 370 491 M 313 498 L 368 500" stroke="#3a342c" stroke-width="0.4" opacity="0.6"/>
+
+        <!-- Hem (bottom ribbing) -->
+        <path d="M 30 480 L 360 480 L 365 525 L 25 525 Z" fill="url(#rib)"/>
+        <path d="M 28 488 L 363 488 M 27 498 L 364 498 M 26 510 L 365 510" stroke="#3a342c" stroke-width="0.4" opacity="0.6"/>
+
+        <!-- Body fabric drape highlights (vertical) -->
+        <path d="M 130 200 Q 130 350 145 470" fill="none" stroke="#3a342c" stroke-width="0.8" opacity="0.5"/>
+        <path d="M 250 200 Q 250 350 245 470" fill="none" stroke="#3a342c" stroke-width="0.8" opacity="0.5"/>
+
+        <!-- Subtle highlight on left side -->
+        <path d="M 55 180 Q 60 300 75 470 L 45 470 Q 35 300 35 180 Z" fill="#4a443c" opacity="0.25"/>
+
+        <!-- Brand tag on hem -->
+        <rect x="180" y="495" width="34" height="14" fill="#c2410c"/>
+        <text x="197" y="505" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="9" fill="#fafaf6" font-weight="700" font-style="italic">STRYDE</text>
+
+        <!-- Hood top fold detail -->
+        <path d="M 145 30 Q 195 18 245 30 Q 245 45 195 42 Q 145 45 145 30 Z" fill="url(#hood-fold)" opacity="0.7"/>
+      </g>
+    </svg>
+    <div class="hero-coords">
+      38°72'N 9°13'W<br>
+      Composition № 04
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Hand-finished in Portugal</span>
+    <span>Vegetable-tanned leather</span>
+    <span>Cradle-to-grave repair program</span>
+    <span>Edition N°04</span>
+    <span>Hand-finished in Portugal</span>
+    <span>Vegetable-tanned leather</span>
+    <span>Cradle-to-grave repair program</span>
+    <span>Edition N°04</span>
+  </div>
+</div>
+
+<!-- SHOP SECTION -->
+<div id="shop"></div>
+<div class="section-head">
+  <span class="section-num">N°01</span>
+  <h2 class="section-title">The <em>Collection.</em></h2>
+  <span class="section-meta">12 pieces / Available now</span>
+</div>
+
+<div class="filters">
+  <div class="filter-group">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="footwear">Footwear</button>
+    <button data-filter="apparel">Apparel</button>
+    <button data-filter="accessories">Accessories</button>
+  </div>
+  <div class="filter-group" style="opacity: 0.5;">
+    <span>Sort: Featured ↓</span>
+  </div>
+</div>
+
+<div class="grid" id="productGrid">
+  <!-- Products injected by JS -->
+</div>
+
+<!-- EDITORIAL -->
+<section class="editorial">
+  <div class="ed-img">
+    <svg viewBox="0 100 500 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+      <defs>
+        <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d4cec2"/>
+          <stop offset="100%" stop-color="#9a907c"/>
+        </linearGradient>
+        <linearGradient id="leather" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6b4423"/>
+          <stop offset="100%" stop-color="#3d2614"/>
+        </linearGradient>
+      </defs>
+      <rect width="500" height="600" fill="url(#bg1)"/>
+      <!-- Workbench shadow -->
+      <rect y="450" width="500" height="150" fill="#000" opacity="0.15"/>
+      <!-- Boot main -->
+      <g transform="translate(110, 180)">
+        <ellipse cx="140" cy="290" rx="170" ry="14" fill="#000" opacity="0.3"/>
+        <path d="M 30 280 L 30 130 Q 30 80 80 70 L 180 60 Q 240 65 250 110 L 260 280 Q 260 290 250 290 L 40 290 Q 30 290 30 280 Z" fill="url(#leather)"/>
+        <path d="M 35 270 L 35 140 Q 35 95 85 85 L 175 75 Q 230 80 240 120 L 245 270" fill="none" stroke="#2a1810" stroke-width="0.5"/>
+        <!-- Laces -->
+        <path d="M 90 110 L 200 105 M 90 130 L 200 125 M 90 150 L 200 145 M 90 170 L 200 165 M 90 190 L 200 185 M 90 210 L 200 205 M 90 230 L 200 225" stroke="#1a0f08" stroke-width="2"/>
+        <path d="M 100 95 L 195 220 M 195 95 L 100 220" stroke="#d4a574" stroke-width="1.5" opacity="0.8"/>
+        <!-- Sole -->
+        <path d="M 20 290 L 270 290 L 275 310 Q 275 320 265 320 L 25 320 Q 15 320 15 310 Z" fill="#1a1612"/>
+        <!-- Heel -->
+        <rect x="180" y="320" width="80" height="20" fill="#0a0606"/>
+        <!-- Highlight -->
+        <path d="M 40 130 Q 45 85 90 78 L 105 76 L 100 290 L 40 290 Z" fill="#fff" opacity="0.08"/>
+      </g>
+      <!-- Tools -->
+      <rect x="50" y="510" width="80" height="6" fill="#3a3530" transform="rotate(-5 90 513)"/>
+      <rect x="60" y="510" width="60" height="2" fill="#8a7355" transform="rotate(-5 90 511)"/>
+      <circle cx="400" cy="525" r="20" fill="#3a3530"/>
+      <circle cx="400" cy="525" r="12" fill="#1a1612"/>
+    </svg>
+  </div>
+  <div class="ed-text">
+    <span class="ed-eyebrow">— Craft Story</span>
+    <h2 class="ed-title">A workshop, <em>not a factory.</em></h2>
+    <p class="ed-body">Every pair leaves our atelier in São João da Madeira having passed through 142 distinct hands-on stages. From the cutting of vegetable-tanned hides to the final hand-burnishing of the welt, we measure time in patience — not production targets.</p>
+    <a href="#" class="ed-link">Read the Field Notes →</a>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<div id="journal"></div>
+<div class="section-head">
+  <span class="section-num">N°02</span>
+  <h2 class="section-title">The <em>Journal.</em></h2>
+  <span class="section-meta">Field notes & dispatches</span>
+</div>
+
+<section class="journal">
+  <div class="journal-grid">
+    <article class="journal-card">
+      <div class="journal-img">
+        <svg viewBox="0 0 400 320" style="width:100%;height:100%;">
+          <defs><linearGradient id="j1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a89e8e"/><stop offset="100%" stop-color="#5a5248"/></linearGradient></defs>
+          <rect width="400" height="320" fill="url(#j1)"/>
+          <circle cx="200" cy="160" r="80" fill="#f4f1ec" opacity="0.1"/>
+          <rect x="120" y="180" width="160" height="80" fill="#2a2520" opacity="0.6"/>
+          <rect x="140" y="120" width="120" height="60" fill="#d4cec2" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="journal-meta">
+        <span>Craft / N°12</span>
+        <span>8 min read</span>
+      </div>
+      <h3 class="journal-title">The slow patience of vegetable tanning</h3>
+      <p class="journal-excerpt">Inside the riverside tannery in Tuscany where time is the only honest ingredient.</p>
+    </article>
+    <article class="journal-card">
+      <div class="journal-img">
+        <svg viewBox="0 0 400 320" style="width:100%;height:100%;">
+          <defs><linearGradient id="j2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3a3530"/><stop offset="100%" stop-color="#1a1612"/></linearGradient></defs>
+          <rect width="400" height="320" fill="url(#j2)"/>
+          <rect x="80" y="80" width="240" height="160" fill="#c2410c" opacity="0.3"/>
+          <line x1="80" y1="80" x2="320" y2="240" stroke="#f4f1ec" stroke-width="1" opacity="0.4"/>
+          <line x1="320" y1="80" x2="80" y2="240" stroke="#f4f1ec" stroke-width="1" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="journal-meta">
+        <span>Design / N°11</span>
+        <span>6 min read</span>
+      </div>
+      <h3 class="journal-title">On designing the perfect last</h3>
+      <p class="journal-excerpt">Four seasons of refinement, twenty-seven prototypes, one shape.</p>
+    </article>
+    <article class="journal-card">
+      <div class="journal-img">
+        <svg viewBox="0 0 400 320" style="width:100%;height:100%;">
+          <defs><linearGradient id="j3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4cec2"/><stop offset="100%" stop-color="#8a8275"/></linearGradient></defs>
+          <rect width="400" height="320" fill="url(#j3)"/>
+          <ellipse cx="200" cy="200" rx="120" ry="40" fill="#3a3530" opacity="0.4"/>
+          <path d="M 100 200 Q 200 100 300 200" fill="none" stroke="#1a1612" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="journal-meta">
+        <span>People / N°10</span>
+        <span>12 min read</span>
+      </div>
+      <h3 class="journal-title">Manuel Costa: master of the welt</h3>
+      <p class="journal-excerpt">A morning with the artisan who has stitched every pair we've made since 2019.</p>
+    </article>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-eyebrow">— Stay in step</div>
+  <h2 class="newsletter-title">First look. <em>Always.</em></h2>
+  <p class="newsletter-desc">Early access to drops, restocks, and dispatches from the workshop. No filler, three letters a month.</p>
+  <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='✓ Subscribed';">
+    <input type="email" placeholder="your.email@here.com" required>
+    <button type="submit">Subscribe →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">STRYDE<sup style="font-size: 16px; vertical-align: super;">®</sup></div>
+      <p class="footer-tag">Considered footwear & essentials. Made slowly in Portugal since 2019.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Footwear</a></li>
+        <li><a href="#">Apparel</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">The Workshop</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Stockists</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Repair Program</a></li>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>
+      <span>© 2026 Stryde Atelier, Lda.</span>
+      <span>Lisbon · London · Tokyo</span>
+    </div>
+    <div>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart" id="cart">
+  <div class="cart-head">
+    <h3>Your Bag</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <div class="cart-row"><span>Shipping</span><span id="cartShipping">Calculated at checkout</span></div>
+    <div class="cart-row total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <p class="cart-note">Taxes calculated at checkout. Free shipping over $150.</p>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT -->
+<div class="checkout" id="checkout">
+  <div class="checkout-inner">
+    <div class="checkout-head">
+      <div class="logo">STRYDE<sup>®</sup></div>
+      <button class="checkout-back" onclick="closeCheckout()">← Return to Bag</button>
+    </div>
+    <div class="checkout-form">
+      <span class="checkout-step">Step 01 / Contact</span>
+      <h2>Contact</h2>
+      <div class="field"><label>Email</label><input type="email" placeholder="your.email@here.com"></div>
+
+      <span class="checkout-step">Step 02 / Shipping</span>
+      <h2>Shipping Address</h2>
+      <div class="field-row">
+        <div class="field"><label>First Name</label><input type="text" placeholder="Jane"></div>
+        <div class="field"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+      </div>
+      <div class="field"><label>Address</label><input type="text" placeholder="123 Workshop Lane"></div>
+      <div class="field-row">
+        <div class="field"><label>City</label><input type="text" placeholder="London"></div>
+        <div class="field"><label>Postal Code</label><input type="text" placeholder="SW1A 1AA"></div>
+      </div>
+      <div class="field"><label>Country</label>
+        <select>
+          <option>United Kingdom</option>
+          <option>United States</option>
+          <option>Portugal</option>
+          <option>Japan</option>
+          <option>Germany</option>
+        </select>
+      </div>
+
+      <span class="checkout-step">Step 03 / Payment</span>
+      <h2>Payment</h2>
+      <div class="pay-methods">
+        <div class="pay-method active">Card</div>
+        <div class="pay-method">PayPal</div>
+        <div class="pay-method">Apple Pay</div>
+      </div>
+      <div class="field"><label>Card Number</label><input type="text" placeholder="•••• •••• •••• ••••"></div>
+      <div class="field-row">
+        <div class="field"><label>Expiry</label><input type="text" placeholder="MM / YY"></div>
+        <div class="field"><label>CVC</label><input type="text" placeholder="•••"></div>
+      </div>
+      <button class="place-order" onclick="placeOrder()">Place Order →</button>
+    </div>
+    <aside class="checkout-summary">
+      <h3>Order Summary</h3>
+      <div id="summaryItems"></div>
+      <div class="sum-totals">
+        <div class="cart-row"><span>Subtotal</span><span id="sumSub">$0.00</span></div>
+        <div class="cart-row"><span>Shipping</span><span id="sumShip">$0.00</span></div>
+        <div class="cart-row"><span>Tax (estimated)</span><span id="sumTax">$0.00</span></div>
+        <div class="cart-row total"><span>Total</span><span id="sumTotal">$0.00</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success" id="success">
+  <div class="success-inner">
+    <div class="success-mark">✓</div>
+    <h1>Thank you, <em>truly.</em></h1>
+    <p>Your order has been received. We're preparing your pieces by hand — expect a dispatch confirmation within 48 hours.</p>
+    <p class="order-no" id="orderNo">Order N° STR-000000</p>
+    <button class="success-btn" onclick="resetAll()">Continue Shopping</button>
+  </div>
+</div>
+
+<script>
+  // ============ PRODUCT DATA ============
+  const products = [
+    { id: 1, cat: 'footwear', name: 'The Lisboa Low', subcat: 'Sneaker', price: 285, oldPrice: null, badge: 'NEW', colors: ['#f4f1ec', '#1a1612', '#6b4423'], svg: 'sneaker-cream' },
+    { id: 2, cat: 'footwear', name: 'The Welted Derby', subcat: 'Dress Shoe', price: 420, oldPrice: null, badge: null, colors: ['#3d2614', '#1a1612'], svg: 'derby' },
+    { id: 3, cat: 'footwear', name: 'The Field Boot', subcat: 'Boot', price: 495, oldPrice: null, badge: null, colors: ['#6b4423', '#2a1810'], svg: 'boot' },
+    { id: 4, cat: 'apparel', name: 'Atelier Crewneck', subcat: 'Sweatshirt', price: 145, oldPrice: 180, badge: 'SALE', colors: ['#d4cec2', '#1a1612', '#5a5248'], svg: 'crewneck' },
+    { id: 5, cat: 'apparel', name: 'Workshop Tee', subcat: 'T-Shirt', price: 65, oldPrice: null, badge: null, colors: ['#f4f1ec', '#1a1612'], svg: 'tee' },
+    { id: 6, cat: 'accessories', name: 'Cordovan Belt', subcat: 'Belt', price: 165, oldPrice: null, badge: null, colors: ['#3d2614', '#1a1612'], svg: 'belt' },
+    { id: 7, cat: 'footwear', name: 'The Porto Loafer', subcat: 'Loafer', price: 365, oldPrice: null, badge: 'NEW', colors: ['#3d2614', '#1a1612'], svg: 'loafer' },
+    { id: 8, cat: 'accessories', name: 'Bridle Card Wallet', subcat: 'Wallet', price: 95, oldPrice: null, badge: null, colors: ['#6b4423', '#1a1612'], svg: 'wallet' },
+    { id: 9, cat: 'apparel', name: 'Heavyweight Hoodie', subcat: 'Hoodie', price: 185, oldPrice: null, badge: null, colors: ['#1a1612', '#5a5248', '#d4cec2'], svg: 'hoodie' },
+  ];
+
+  // ============ SVG GENERATORS ============
+  const svgs = {
+    'sneaker-cream': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sc1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fafaf6"/><stop offset="100%" stop-color="#c4beb0"/></linearGradient>
+        <linearGradient id="sc-sole" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f0ebe0"/><stop offset="100%" stop-color="#a89e8e"/></linearGradient>
+      </defs>
+      <ellipse cx="100" cy="140" rx="78" ry="5" fill="#000" opacity="0.18"/>
+      <!-- Midsole (chunky, cream) -->
+      <path d="M 18 115 Q 18 105 28 102 L 175 95 Q 188 95 188 108 L 188 128 Q 188 135 178 135 L 28 135 Q 18 135 18 128 Z" fill="url(#sc-sole)"/>
+      <!-- Outsole -->
+      <path d="M 22 132 L 184 132 L 184 138 Q 184 140 180 140 L 26 140 Q 22 140 22 138 Z" fill="#2a2520"/>
+      <path d="M 35 132 L 35 138 M 55 132 L 55 138 M 75 132 L 75 138 M 100 132 L 100 138 M 125 132 L 125 138 M 145 132 L 145 138 M 165 132 L 165 138" stroke="#0a0808" stroke-width="0.8"/>
+      <!-- Upper main body -->
+      <path d="M 30 102 Q 30 55 75 45 L 130 38 Q 165 40 172 78 L 175 100 Z" fill="url(#sc1)"/>
+      <!-- Heel counter -->
+      <path d="M 145 42 Q 168 45 172 80 L 170 100 L 145 100 Z" fill="#a89e8e"/>
+      <!-- Toe cap stitching -->
+      <path d="M 30 102 Q 30 70 55 58 L 78 50 L 80 100 Z" fill="#e8e3d8"/>
+      <path d="M 78 50 L 80 100" stroke="#a89e8e" stroke-width="0.6" stroke-dasharray="2,2"/>
+      <!-- Tongue -->
+      <path d="M 78 55 Q 90 45 110 42 L 130 42 L 128 70 L 82 78 Z" fill="#e8e3d8"/>
+      <!-- Lacing area (darker) -->
+      <path d="M 85 60 L 132 52 L 130 75 L 88 82 Z" fill="#2a2520"/>
+      <!-- Eyelets -->
+      <circle cx="92" cy="64" r="1.8" fill="#fafaf6"/>
+      <circle cx="104" cy="61" r="1.8" fill="#fafaf6"/>
+      <circle cx="116" cy="58" r="1.8" fill="#fafaf6"/>
+      <circle cx="128" cy="56" r="1.8" fill="#fafaf6"/>
+      <circle cx="94" cy="76" r="1.8" fill="#fafaf6"/>
+      <circle cx="106" cy="73" r="1.8" fill="#fafaf6"/>
+      <circle cx="118" cy="70" r="1.8" fill="#fafaf6"/>
+      <circle cx="129" cy="68" r="1.8" fill="#fafaf6"/>
+      <!-- Laces criss-cross -->
+      <path d="M 92 64 L 129 68 M 104 61 L 118 70 M 116 58 L 106 73 M 128 56 L 94 76" stroke="#fafaf6" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Side swoosh/panel -->
+      <path d="M 35 100 Q 60 85 100 90 L 140 95 L 142 100 L 35 100 Z" fill="#a89e8e" opacity="0.5"/>
+      <!-- Brand tab -->
+      <rect x="148" y="80" width="18" height="9" fill="#c2410c"/>
+      <text x="157" y="86.5" text-anchor="middle" font-family="serif" font-size="5" fill="#fafaf6" font-weight="700">S</text>
+      <!-- Heel pull tab -->
+      <path d="M 168 50 L 178 55 L 175 65 L 165 60 Z" fill="#c4beb0"/>
+    </svg>`,
+    'derby': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="d1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7a4a28"/><stop offset="50%" stop-color="#4a2c18"/><stop offset="100%" stop-color="#2a1810"/></linearGradient>
+        <linearGradient id="d-shine" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity="0.3"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <ellipse cx="100" cy="138" rx="78" ry="5" fill="#000" opacity="0.22"/>
+      <!-- Sole/welt -->
+      <path d="M 22 122 L 178 122 L 180 132 Q 180 137 173 137 L 27 137 Q 20 137 22 132 Z" fill="#0a0606"/>
+      <path d="M 22 122 L 178 122 L 178 125 L 22 125 Z" fill="#5a3a20" opacity="0.5"/>
+      <!-- Heel block -->
+      <rect x="150" y="137" width="28" height="8" fill="#0a0606"/>
+      <!-- Main upper -->
+      <path d="M 25 122 Q 25 75 55 65 L 130 55 Q 175 58 178 95 L 178 122 Z" fill="url(#d1)"/>
+      <!-- Toe cap (cap toe derby) -->
+      <path d="M 25 122 Q 25 85 50 75 L 75 70 L 77 122 Z" fill="#3a2410"/>
+      <path d="M 77 70 L 77 122" stroke="#1a0f08" stroke-width="0.6"/>
+      <!-- Vamp (facing) where laces sit -->
+      <path d="M 80 75 Q 95 62 120 60 L 145 65 L 148 95 L 85 100 Z" fill="#2a1810"/>
+      <!-- Lace holes -->
+      <circle cx="92" cy="78" r="1.5" fill="#0a0606"/>
+      <circle cx="105" cy="74" r="1.5" fill="#0a0606"/>
+      <circle cx="118" cy="71" r="1.5" fill="#0a0606"/>
+      <circle cx="98" cy="92" r="1.5" fill="#0a0606"/>
+      <circle cx="111" cy="89" r="1.5" fill="#0a0606"/>
+      <circle cx="124" cy="86" r="1.5" fill="#0a0606"/>
+      <!-- Laces -->
+      <path d="M 92 78 L 124 86 M 105 74 L 111 89 M 118 71 L 98 92" stroke="#1a0f08" stroke-width="1" stroke-linecap="round"/>
+      <!-- Tongue peek -->
+      <path d="M 95 70 Q 110 65 122 67 L 120 80 L 100 82 Z" fill="#3a2410"/>
+      <!-- Heel counter highlight -->
+      <path d="M 150 65 Q 175 68 178 95 L 175 118 L 155 118 Z" fill="#5a3a20" opacity="0.4"/>
+      <!-- Brogue perforations on toe cap -->
+      <circle cx="50" cy="88" r="0.8" fill="#1a0f08"/>
+      <circle cx="55" cy="92" r="0.8" fill="#1a0f08"/>
+      <circle cx="60" cy="96" r="0.8" fill="#1a0f08"/>
+      <circle cx="65" cy="100" r="0.8" fill="#1a0f08"/>
+      <!-- Polish shine -->
+      <path d="M 35 80 Q 40 72 55 70 L 70 72 L 65 90 L 38 95 Z" fill="url(#d-shine)"/>
+    </svg>`,
+    'boot': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="b1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9a6438"/><stop offset="50%" stop-color="#6b4020"/><stop offset="100%" stop-color="#3a2410"/></linearGradient>
+        <linearGradient id="b-shine" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#c89060" stop-opacity="0.4"/><stop offset="100%" stop-color="#c89060" stop-opacity="0"/></linearGradient>
+      </defs>
+      <ellipse cx="105" cy="145" rx="70" ry="5" fill="#000" opacity="0.22"/>
+      <!-- Shaft (upper boot, tall) -->
+      <path d="M 55 135 L 55 30 Q 55 18 70 16 L 115 12 Q 135 14 138 32 L 142 75 L 145 130 Z" fill="url(#b1)"/>
+      <!-- Vamp/foot section (extends forward) -->
+      <path d="M 55 90 Q 55 100 65 105 L 175 120 Q 182 122 182 128 L 182 132 Q 182 135 178 135 L 60 135 Q 55 135 55 130 Z" fill="url(#b1)"/>
+      <!-- Toe cap -->
+      <path d="M 155 118 Q 175 120 182 128 L 182 132 Q 182 135 178 135 L 158 135 Z" fill="#3a2410"/>
+      <path d="M 155 118 L 158 135" stroke="#1a0f08" stroke-width="0.5"/>
+      <!-- Top opening (boot mouth) -->
+      <ellipse cx="100" cy="18" rx="38" ry="6" fill="#1a0f08"/>
+      <ellipse cx="100" cy="17" rx="35" ry="4" fill="#2a1810"/>
+      <!-- Tongue (peeking through laces) -->
+      <path d="M 78 30 Q 100 26 118 30 L 116 95 L 80 95 Z" fill="#3a2410"/>
+      <!-- Lace eyelets (5 pairs going up) -->
+      <circle cx="75" cy="38" r="1.5" fill="#1a0f08"/><circle cx="120" cy="38" r="1.5" fill="#1a0f08"/>
+      <circle cx="75" cy="52" r="1.5" fill="#1a0f08"/><circle cx="120" cy="52" r="1.5" fill="#1a0f08"/>
+      <circle cx="75" cy="66" r="1.5" fill="#1a0f08"/><circle cx="120" cy="66" r="1.5" fill="#1a0f08"/>
+      <circle cx="75" cy="80" r="1.5" fill="#1a0f08"/><circle cx="120" cy="80" r="1.5" fill="#1a0f08"/>
+      <circle cx="76" cy="92" r="1.5" fill="#1a0f08"/><circle cx="118" cy="92" r="1.5" fill="#1a0f08"/>
+      <!-- Laces criss-cross pattern -->
+      <path d="M 75 38 L 120 52 M 120 38 L 75 52 M 75 52 L 120 66 M 120 52 L 75 66 M 75 66 L 120 80 M 120 66 L 75 80 M 75 80 L 118 92 M 120 80 L 76 92" stroke="#d4a574" stroke-width="1" stroke-linecap="round" opacity="0.9"/>
+      <!-- Heel pull tab -->
+      <rect x="135" y="22" width="6" height="14" rx="2" fill="#5a3a20"/>
+      <!-- Welt -->
+      <path d="M 55 130 L 180 132 L 180 134 L 55 132 Z" fill="#1a0f08"/>
+      <!-- Outsole (lugged) -->
+      <path d="M 50 135 L 184 135 L 184 145 Q 184 148 180 148 L 54 148 Q 50 148 50 145 Z" fill="#1a1612"/>
+      <path d="M 60 138 L 60 145 M 75 138 L 75 145 M 90 138 L 90 145 M 105 138 L 105 145 M 120 138 L 120 145 M 135 138 L 135 145 M 150 138 L 150 145 M 165 138 L 165 145" stroke="#0a0606" stroke-width="1.2"/>
+      <!-- Heel block -->
+      <rect x="55" y="148" width="35" height="5" fill="#0a0606"/>
+      <!-- Side stitching detail -->
+      <path d="M 60 32 Q 60 100 80 130" fill="none" stroke="#d4a574" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.6"/>
+      <path d="M 135 32 Q 138 100 170 130" fill="none" stroke="#d4a574" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.6"/>
+      <!-- Highlight -->
+      <path d="M 58 35 Q 58 80 65 130 L 75 130 L 70 35 Z" fill="url(#b-shine)"/>
+    </svg>`,
+    'crewneck': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="c1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e8e3d8"/><stop offset="100%" stop-color="#c4beb0"/></linearGradient></defs>
+      <path d="M 50 40 L 70 30 L 90 35 Q 100 50 110 35 L 130 30 L 150 40 L 165 100 L 145 110 L 140 140 L 60 140 L 55 110 L 35 100 Z" fill="url(#c1)"/>
+      <path d="M 90 35 Q 100 55 110 35 L 108 45 Q 100 55 92 45 Z" fill="#a89e8e"/>
+      <path d="M 35 100 L 25 130 L 50 138 L 60 110 Z" fill="url(#c1)"/>
+      <path d="M 165 100 L 175 130 L 150 138 L 140 110 Z" fill="url(#c1)"/>
+      <path d="M 50 140 L 60 145 L 150 145 L 140 140 Z" fill="#a89e8e"/>
+      <text x="100" y="100" text-anchor="middle" font-family="serif" font-size="11" font-style="italic" fill="#5a5248" opacity="0.5">stryde</text>
+    </svg>`,
+    'tee': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 55 45 L 75 32 L 95 38 Q 100 50 105 38 L 125 32 L 145 45 L 160 90 L 140 95 L 138 140 L 62 140 L 60 95 L 40 90 Z" fill="#fafaf6"/>
+      <path d="M 95 38 Q 100 52 105 38 L 103 46 Q 100 52 97 46 Z" fill="#c4beb0"/>
+      <path d="M 40 90 L 32 115 L 55 122 L 62 95 Z" fill="#fafaf6"/>
+      <path d="M 160 90 L 168 115 L 145 122 L 138 95 Z" fill="#fafaf6"/>
+      <path d="M 62 140 L 70 145 L 130 145 L 138 140 Z" fill="#e8e3d8"/>
+      <rect x="92" y="80" width="16" height="20" fill="#c2410c" opacity="0.85"/>
+    </svg>`,
+    'belt': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="bl1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#6b4423"/><stop offset="50%" stop-color="#3d2614"/><stop offset="100%" stop-color="#2a1810"/></linearGradient></defs>
+      <rect x="20" y="70" width="140" height="20" fill="url(#bl1)"/>
+      <rect x="20" y="70" width="140" height="2" fill="#8a5a30" opacity="0.6"/>
+      <rect x="20" y="88" width="140" height="2" fill="#1a0f08"/>
+      <circle cx="40" cy="80" r="2" fill="#1a0f08"/>
+      <circle cx="60" cy="80" r="2" fill="#1a0f08"/>
+      <circle cx="80" cy="80" r="2" fill="#1a0f08"/>
+      <rect x="155" y="60" width="30" height="40" fill="none" stroke="#8a7355" stroke-width="3"/>
+      <rect x="160" y="78" width="20" height="4" fill="#8a7355"/>
+    </svg>`,
+    'loafer': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="l1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7a4a28"/><stop offset="50%" stop-color="#4a2c18"/><stop offset="100%" stop-color="#2a1810"/></linearGradient>
+        <linearGradient id="l-shine" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity="0.25"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <ellipse cx="100" cy="138" rx="78" ry="5" fill="#000" opacity="0.22"/>
+      <!-- Outsole -->
+      <path d="M 22 122 L 178 122 L 180 132 Q 180 137 173 137 L 27 137 Q 20 137 22 132 Z" fill="#1a0f08"/>
+      <!-- Heel -->
+      <rect x="150" y="137" width="28" height="7" fill="#0a0606"/>
+      <!-- Welt strip -->
+      <path d="M 22 122 L 178 122 L 178 124 L 22 124 Z" fill="#5a3a20" opacity="0.6"/>
+      <!-- Main upper (lower, slip-on profile) -->
+      <path d="M 25 122 Q 25 88 50 78 L 130 65 Q 175 67 178 100 L 178 122 Z" fill="url(#l1)"/>
+      <!-- Toe (rounded, smooth) -->
+      <path d="M 25 122 Q 25 95 50 85 L 70 82 L 72 122 Z" fill="#3a2410"/>
+      <!-- Vamp opening (the cut-away on top) -->
+      <path d="M 72 85 Q 95 70 125 70 L 150 75 Q 152 90 148 100 L 80 105 Z" fill="#1a0f08"/>
+      <!-- Penny strap (horizontal band — signature loafer detail) -->
+      <path d="M 78 88 L 148 78 L 150 95 L 80 102 Z" fill="#3a2410"/>
+      <path d="M 78 88 L 148 78" stroke="#1a0f08" stroke-width="0.8"/>
+      <path d="M 80 102 L 150 95" stroke="#1a0f08" stroke-width="0.8"/>
+      <!-- Center slot in penny strap -->
+      <path d="M 108 86 L 118 85 L 117 95 L 109 96 Z" fill="#1a0f08"/>
+      <!-- Stitching on strap -->
+      <path d="M 82 91 L 146 82 M 82 99 L 148 91" stroke="#d4a574" stroke-width="0.4" stroke-dasharray="1.5,1.5" opacity="0.7"/>
+      <!-- Heel counter -->
+      <path d="M 155 70 Q 175 72 178 100 L 175 120 L 158 120 Z" fill="#5a3a20" opacity="0.5"/>
+      <!-- Highlight on toe -->
+      <path d="M 32 90 Q 38 82 55 80 L 68 82 L 62 105 L 35 108 Z" fill="url(#l-shine)"/>
+      <!-- Tongue shadow inside opening -->
+      <path d="M 85 92 Q 110 80 140 82 L 140 88 L 88 95 Z" fill="#0a0606" opacity="0.4"/>
+    </svg>`,
+    'wallet': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="w1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8a5a30"/><stop offset="100%" stop-color="#5a3a1a"/></linearGradient></defs>
+      <rect x="45" y="50" width="110" height="70" rx="4" fill="url(#w1)"/>
+      <rect x="45" y="50" width="110" height="70" rx="4" fill="none" stroke="#3a2410" stroke-width="0.5"/>
+      <rect x="55" y="65" width="50" height="35" rx="2" fill="#c4beb0" opacity="0.9"/>
+      <rect x="58" y="70" width="20" height="2" fill="#5a5248"/>
+      <rect x="58" y="76" width="35" height="1.5" fill="#5a5248" opacity="0.6"/>
+      <rect x="58" y="80" width="25" height="1.5" fill="#5a5248" opacity="0.6"/>
+      <text x="60" y="95" font-family="serif" font-size="6" fill="#5a5248">**** 4823</text>
+      <path d="M 45 85 L 155 85" stroke="#3a2410" stroke-width="0.5" opacity="0.5"/>
+      <text x="100" y="115" text-anchor="middle" font-family="serif" font-size="6" font-style="italic" fill="#d4a574" opacity="0.7">stryde</text>
+    </svg>`,
+    'hoodie': `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="h1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2a2520"/><stop offset="100%" stop-color="#0f0d0a"/></linearGradient></defs>
+      <path d="M 65 25 Q 80 15 100 18 Q 120 15 135 25 L 145 50 L 80 55 L 55 50 Z" fill="url(#h1)"/>
+      <path d="M 50 45 L 70 32 L 85 40 Q 100 55 115 40 L 130 32 L 150 45 L 165 100 L 145 110 L 140 140 L 60 140 L 55 110 L 35 100 Z" fill="url(#h1)"/>
+      <path d="M 85 40 Q 100 60 115 40 L 113 50 Q 100 60 87 50 Z" fill="#1a1612"/>
+      <path d="M 35 100 L 25 130 L 50 138 L 60 110 Z" fill="url(#h1)"/>
+      <path d="M 165 100 L 175 130 L 150 138 L 140 110 Z" fill="url(#h1)"/>
+      <path d="M 85 110 L 115 110 L 118 130 L 82 130 Z" fill="#1a1612"/>
+      <line x1="100" y1="50" x2="100" y2="80" stroke="#5a5248" stroke-width="0.8"/>
+    </svg>`,
+  };
+
+  // ============ CART STATE ============
+  let cart = [];
+  const SHIPPING_FLAT = 12;
+
+  // ============ RENDER PRODUCTS ============
+  function renderProducts(filter = 'all') {
+    const grid = document.getElementById('productGrid');
+    const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+    grid.innerHTML = list.map(p => `
+      <div class="card" onclick="addToCart(${p.id})">
+        ${p.badge ? `<span class="card-badge ${p.badge === 'NEW' ? 'new' : ''}">${p.badge}</span>` : ''}
+        <div class="card-image">
+          ${svgs[p.svg] || ''}
+          <div class="card-quick">+ Add to Bag</div>
+        </div>
+        <div class="card-info">
+          <span class="card-cat">${p.subcat}</span>
+          <h3 class="card-name">${p.name}</h3>
+          <div class="card-row">
+            <div class="card-price">
+              ${p.oldPrice ? `<s>$${p.oldPrice}</s>` : ''}$${p.price}
+            </div>
+            <div class="card-colors">
+              ${p.colors.map(c => `<span class="swatch" style="background:${c}"></span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ============ FILTERS ============
+  document.querySelectorAll('.filter-group [data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-group [data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(btn.dataset.filter);
+    });
+  });
+
+  // ============ CART FUNCTIONS ============
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(i => i.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ ...product, qty: 1, size: 'EU 42' });
+    renderCart();
+    openCart();
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    renderCart();
+  }
+
+  function updateQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty = Math.max(1, item.qty + delta);
+    renderCart();
+  }
+
+  function renderCart() {
+    const itemsEl = document.getElementById('cartItems');
+    const countEl = document.getElementById('cartCount');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    countEl.textContent = totalQty;
+    checkoutBtn.disabled = cart.length === 0;
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = `
+        <div class="cart-empty">
+          <h4>Your bag is empty</h4>
+          <p>Add a piece to begin.</p>
+        </div>`;
+    } else {
+      itemsEl.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div class="cart-item-img">${svgs[i.svg] || ''}</div>
+          <div class="cart-item-info">
+            <h5>${i.name}</h5>
+            <div class="meta">${i.subcat} · Size ${i.size}</div>
+            <div class="cart-item-qty">
+              <button onclick="updateQty(${i.id}, -1)">−</button>
+              <span>${i.qty}</span>
+              <button onclick="updateQty(${i.id}, 1)">+</button>
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <div class="cart-item-price">$${(i.price * i.qty).toFixed(2)}</div>
+            <button class="cart-item-remove" onclick="removeFromCart(${i.id})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const shipping = subtotal >= 150 || subtotal === 0 ? 0 : SHIPPING_FLAT;
+    document.getElementById('cartSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('cartShipping').textContent = subtotal === 0 ? 'Calculated at checkout' : (shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`);
+    document.getElementById('cartTotal').textContent = `$${(subtotal + shipping).toFixed(2)}`;
+  }
+
+  function openCart() {
+    document.getElementById('cart').classList.add('active');
+    document.getElementById('overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cart').classList.remove('active');
+    document.getElementById('overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // ============ CHECKOUT ============
+  function openCheckout() {
+    closeCart();
+    renderSummary();
+    document.getElementById('checkout').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkout').classList.remove('active');
+    document.body.style.overflow = '';
+    openCart();
+  }
+
+  function renderSummary() {
+    const el = document.getElementById('summaryItems');
+    el.innerHTML = cart.map(i => `
+      <div class="sum-item">
+        <div class="sum-item-img">${svgs[i.svg] || ''}</div>
+        <div class="sum-item-info">
+          <div class="sum-item-name">${i.name}</div>
+          <div class="sum-item-meta">Size ${i.size} · Qty ${i.qty}</div>
+        </div>
+        <div>$${(i.price * i.qty).toFixed(2)}</div>
+      </div>
+    `).join('');
+    const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const ship = sub >= 150 ? 0 : SHIPPING_FLAT;
+    const tax = sub * 0.08;
+    document.getElementById('sumSub').textContent = `$${sub.toFixed(2)}`;
+    document.getElementById('sumShip').textContent = ship === 0 ? 'Free' : `$${ship.toFixed(2)}`;
+    document.getElementById('sumTax').textContent = `$${tax.toFixed(2)}`;
+    document.getElementById('sumTotal').textContent = `$${(sub + ship + tax).toFixed(2)}`;
+  }
+
+  // Payment method tabs
+  document.querySelectorAll('.pay-method').forEach(m => {
+    m.addEventListener('click', () => {
+      document.querySelectorAll('.pay-method').forEach(x => x.classList.remove('active'));
+      m.classList.add('active');
+    });
+  });
+
+  function placeOrder() {
+    const orderNum = 'STR-' + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('orderNo').textContent = `Order N° ${orderNum}`;
+    document.getElementById('checkout').classList.remove('active');
+    document.getElementById('success').classList.add('active');
+  }
+
+  function resetAll() {
+    cart = [];
+    renderCart();
+    document.getElementById('success').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // ============ INIT ============
+  renderProducts();
+  renderCart();
+</script>
+
+</body>
+</html>
