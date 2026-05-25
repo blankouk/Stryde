@@ -748,11 +748,22 @@
     .journal { padding: 0 24px 60px; }
     .journal-grid { grid-template-columns: 1fr; gap: 40px; }
     .newsletter { padding: 60px 24px; }
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    .footer-logo { font-size: 48px; }
     .footer-bottom { flex-direction: column; gap: 16px; }
     .cart { width: 100%; }
     .checkout-inner { grid-template-columns: 1fr; gap: 40px; padding: 24px; }
     .checkout-summary { position: static; padding: 24px; }
+  }
+  @media (max-width: 600px) {
+    footer { padding: 40px 20px 20px; }
+    .footer-grid { gap: 16px; }
+    .footer-logo { font-size: 36px; }
+    .footer-tag { font-size: 12px; max-width: 100%; }
+    .footer-col h4 { font-size: 11px; margin-bottom: 12px; }
+    .footer-col a { font-size: 13px; }
+    .footer-bottom { font-size: 11px; gap: 12px; }
+    .footer-bottom div { gap: 12px; }
   }
 </style>
 </head>
